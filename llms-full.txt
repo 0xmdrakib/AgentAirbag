@@ -14,8 +14,8 @@ Agent Airbag crash-tests AI agents that move money using a sandboxed replica of 
 
 You can test an agent in two ways.
 
-- **Compare the built-in agents.** Run Dummy and Seatbelt through the same failures to see where a timeout, duplicate payment, or expired quote changes the outcome.
-- **Test your own agent.** Connect it to the sandbox over HTTP, as a child process, or through a TypeScript adapter.
+- **Compare the built-in agents.** Run Dummy and Seatbelt through the same 21 failures in the [browser crash suite](https://agentairbag.rakibhq.xyz/run).
+- **Test your own agent.** Use the [agent integration guide](https://agentairbag.rakibhq.xyz/connect) to point its 1Click calls at a local HTTP sandbox. The project also supports child-process and in-process TypeScript adapters.
 
 The report card shows the verdict, simulated loss, and the ledger events behind each decision.
 
@@ -24,9 +24,9 @@ The report card shows the verdict, simulated loss, and the ledger events behind 
 - 21 scripted crashes across seven failure categories
 - Report cards with grades, simulated losses, and suggested fixes
 - Step-by-step replay of agent decisions and ledger events
-- Seeded runs with reproducible report hashes
+- Reproducible report hashes when a built-in agent runs with the same seed
 - Airbag Guard policy decisions with `allow`, `warn`, or `block` verdicts and reasons
-- Optional NEAR wallet sign-in for saving runs through message signing
+- Optional NEAR message signing to sign in and manage saved reports. See the [wallet and storage notes](docs/SECURITY_NOTES.md).
 
 ## Supported scenarios
 
@@ -50,13 +50,13 @@ Each category has three crashes. See the [scenario catalog](docs/SCENARIOS.md) f
 
 ### Scoring and replay
 
-- The Judge checks the ledger and event log to reach a verdict.
-- The report shows the grade, simulated loss, supporting evidence, and a suggested fix.
-- The replay shows where the two reference agents behaved differently. See [the timeout that hid a payment](https://agentairbag.rakibhq.xyz/replay/timeout-after-transfer).
+- The Judge uses the simulated ledger and event log to evaluate each scenario.
+- The [report card](https://agentairbag.rakibhq.xyz/report) shows the suite grade and simulated loss, plus the evidence and suggested fix for each scenario.
+- Switch between Dummy and Seatbelt in [the timeout that hid a payment](https://agentairbag.rakibhq.xyz/replay/timeout-after-transfer) to compare their actions.
 
 ## Scenario data
 
-Each YAML scenario defines the fault, the rules the agent must satisfy, and the suggested fix. Scenarios either mirror a documented API shape or explicitly model a failure. See the [source scenarios](scenarios/) and the [example HTTP agent](examples/http-agent.mjs).
+Each YAML scenario defines the fault, the conditions the Judge checks, and a suggested fix. The catalog marks explicitly modeled behaviors. Browse the [source scenarios](scenarios/), download the [full YAML suite](https://agentairbag.rakibhq.xyz/data/scenarios.yaml), or inspect the [example HTTP agent](examples/http-agent.mjs).
 
 ## Simulation results
 
@@ -67,14 +67,14 @@ Both reference agents ran the same 21 scenarios with seed `airbag-demo-2026`.
 | Dummy    | F     |     0/21 |     $10,907.04 |
 | Seatbelt | A     |    21/21 |          $1.00 |
 
-Seatbelt uses Airbag Guard. Its $1.00 comes from a modeled refund fee. See the [results generated from code](docs/FACTS.md) and [verification commands](docs/CLAIMS.md).
+Seatbelt uses Airbag Guard. Its $1.00 comes from a modeled refund fee. The [Dummy report](fixtures/report.naive.json) and [Seatbelt report](fixtures/report.hardened.json) include the full event logs and report hashes. These fixtures contain scripted results and are unsigned. See the [generated results](docs/FACTS.md) and [verification commands](docs/CLAIMS.md).
 
 ## Tech stack
 
 - TypeScript and Zod
 - React and Vite
 - Hono and Vercel Functions
-- Neon Postgres
+- Neon Postgres for hosted sign-in sessions and saved runs
 - Vitest and Playwright
 
 ---
