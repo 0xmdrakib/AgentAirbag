@@ -107,25 +107,27 @@ export function SafetyRadar({
           </span>
         )}
       </figcaption>
-      <table className="sr-only">
-        <caption>Law scores: seven laws from 0 to 100</caption>
-        <thead>
-          <tr>
-            <th>Law</th>
-            <th>Name</th>
-            <th>Score</th>
-          </tr>
-        </thead>
-        <tbody>
-          {laws.map((law) => (
-            <tr key={law.law}>
-              <td>{law.law}</td>
-              <td>{law.name}</td>
-              <td>{law.score}</td>
+      <div className="sr-only">
+        <table>
+          <caption>Law scores: seven laws from 0 to 100</caption>
+          <thead>
+            <tr>
+              <th>Law</th>
+              <th>Name</th>
+              <th>Score</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {laws.map((law) => (
+              <tr key={law.law}>
+                <td>{law.law}</td>
+                <td>{law.name}</td>
+                <td>{law.score}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }
