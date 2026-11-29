@@ -5,7 +5,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { GENERATED_SITE_FILES, PUBLISHED_FILES, SITE_ORIGIN } from './site-files';
+import { GENERATED_SITE_FILES, PUBLISHED_FILES, RETIRED_SITE_FILES, SITE_ORIGIN } from './site-files';
 
 const root = resolve(import.meta.dirname, '..');
 const dist = join(root, 'apps', 'web', 'dist');
@@ -36,6 +36,15 @@ for (const file of files) {
   }
   if (looksLikeAppShell(text)) problems.push(`${file}: returned the app shell, not the document`);
   if (text.trim().length < 20) problems.push(`${file}: is empty`);
+}
+
+for (const file of RETIRED_SITE_FILES) {
+  if (live) {
+    const response = await fetch(new URL(file, live), { method: 'HEAD' });
+    if (response.status !== 404) problems.push(`${file}: expected HTTP 404, got ${response.status}`);
+  } else if (existsSync(join(dist, file))) {
+    problems.push(`${file}: retired document is still in apps/web/dist`);
+  }
 }
 
 const socialImage = new URL('og.png', SITE_ORIGIN).href;

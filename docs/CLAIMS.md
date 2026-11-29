@@ -35,7 +35,7 @@ is not here, it is not a shipped claim.
 | No LLM result is claimed | UI Report → Compare | “LLM on NEAR AI Cloud: not recorded” |
 | A hosted demo is live | `curl -sI https://agentairbag.rakibhq.xyz/report` | `200`; the page is the app |
 | The hosted API is connected to Postgres | `curl -s https://agentairbag.rakibhq.xyz/api/health` | `{"ok":true,"db":"neon","network":"mainnet"}` |
-| The documents are served as real files by the site | `pnpm check:site https://agentairbag.rakibhq.xyz/` | `22 published documents are served as real files by https://agentairbag.rakibhq.xyz/` (not the app shell) |
+| The documents are served as real files by the site | `pnpm check:site https://agentairbag.rakibhq.xyz/` | `19 published documents are served as real files by https://agentairbag.rakibhq.xyz/` (not the app shell) |
 | All 21 crashes fail Dummy with evidence and pass Seatbelt | `pnpm test` | `scenario-strength.test.ts`: every scenario has a violation whose evidence points at real events, breaks an invariant its YAML declares, carries a unique fix snippet, and passes under Seatbelt with no violation and no loss except the documented $1.00 refund fee |
 | A saved run is saved once and can be deleted by its owner | pnpm test:api | buse.test.ts: the same report returns the first id, a stranger gets 404 on delete, an anonymous delete gets 401, the owner delete removes it |
 | A scenario can be linked to directly | /scenarios?scenario=token-metadata-injection | Opens that scenario YAML drawer; the drawer offers Copy link |

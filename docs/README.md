@@ -26,13 +26,11 @@ and [`llms-full.txt`](../llms-full.txt).
 
 | Document | What it is |
 | --- | --- |
-| [../DECISIONS.md](../DECISIONS.md) | Non-obvious choices, with alternatives and reasons |
-| [../BUILD_LOG.md](../BUILD_LOG.md) | Timeline of the build |
 | [MASTER_PROMPT.md](MASTER_PROMPT.md) | The original build brief, saved verbatim (it uses the working name Crumple) |
 | [HACKATHON.md](HACKATHON.md) | The organizers' instructions this project followed |
 | [SUBMISSION.md](SUBMISSION.md) | The submission checklist and the draft payload fields |
 
 ## Images
 
-`docs/images/` holds the README screenshots. Regenerate them with `pnpm screenshots` while
+`docs/images/` holds screenshots of the app. Regenerate them with `pnpm screenshots` while
 `pnpm demo` is running.

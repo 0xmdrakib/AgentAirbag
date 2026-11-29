@@ -39,7 +39,7 @@ backend. The Node server is for bring-your-own agents, the CLI, live probes and 
 - `packages/core/src/scenario.schema.ts` (Zod)
 - `RunReport.schemaVersion = 1`
 
-A change to any of these requires a `DECISIONS.md` entry and regenerating
+Document the reason for any contract change alongside the change, then regenerate
 `fixtures/report.*.json` and `apps/web/src/generated/*`.
 
 ## Determinism

@@ -7,9 +7,8 @@ Status: the demo is live at https://agentairbag.rakibhq.xyz (static app, one ser
 ## Start here
 
 - [README](https://agentairbag.rakibhq.xyz/README.md): what it is, how to verify it in a few commands, how NEAR fits, limitations
-- [AGENTS.md](https://agentairbag.rakibhq.xyz/AGENTS.md): setup, commands, repository map and invariants for coding agents
 - [Claims ledger](https://agentairbag.rakibhq.xyz/docs/CLAIMS.md): every public claim with the command that proves it
-- [Full text](https://agentairbag.rakibhq.xyz/llms-full.txt): README, AGENTS.md, architecture, scenarios, claims, facts and deploy notes in one file
+- [Full text](https://agentairbag.rakibhq.xyz/llms-full.txt): README, architecture, scenarios, claims, facts and deploy notes in one file
 
 ## Product and design
 
@@ -32,8 +31,6 @@ Status: the demo is live at https://agentairbag.rakibhq.xyz (static app, one ser
 ## Optional
 
 - [Docs map](https://agentairbag.rakibhq.xyz/docs/README.md): where each document lives
-- [Decisions](https://agentairbag.rakibhq.xyz/DECISIONS.md): non-obvious choices with alternatives and reasons
-- [Build log](https://agentairbag.rakibhq.xyz/BUILD_LOG.md): timeline of the build
 - [Demo script](https://agentairbag.rakibhq.xyz/docs/DEMO_SCRIPT.md): a two-minute walkthrough
 - [Build prompt](https://agentairbag.rakibhq.xyz/docs/MASTER_PROMPT.md): the original brief, saved verbatim
 - [Hackathon rules](https://agentairbag.rakibhq.xyz/docs/HACKATHON.md): the organizers' instructions this project followed

@@ -15,7 +15,6 @@ const TREE = 'https://github.com/0xmdrakib/AgentAirbag/tree/main/';
 
 const SOURCES: { path: string; title: string }[] = [
   { path: 'README.md', title: 'README' },
-  { path: 'AGENTS.md', title: 'AGENTS.md' },
   { path: 'docs/ARCHITECTURE.md', title: 'Architecture' },
   { path: 'docs/SCENARIOS.md', title: 'Scenarios' },
   { path: 'docs/CLAIMS.md', title: 'Claims ledger' },

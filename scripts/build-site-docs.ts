@@ -1,6 +1,6 @@
 /**
  * Copies the published documents into apps/web/public so the static build serves them at
- * stable URLs (https://agentairbag.rakibhq.xyz/llms.txt, /AGENTS.md, /docs/CLAIMS.md, ...), and writes
+ * stable URLs (https://agentairbag.rakibhq.xyz/llms.txt, /README.md, /docs/CLAIMS.md, ...), and writes
  * /data/scenarios.yaml, all 21 scenarios in one YAML stream.
  *
  * Relative links inside the copied Markdown are rewritten to absolute URLs, because a file served
@@ -9,9 +9,9 @@
  *
  * The copies are generated and gitignored. Run by `pnpm build`.
  */
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, posix, resolve } from 'node:path';
-import { GENERATED_SITE_FILES, PUBLISHED_FILES, SITE_ORIGIN } from './site-files';
+import { GENERATED_SITE_FILES, PUBLISHED_FILES, RETIRED_SITE_FILES, SITE_ORIGIN } from './site-files';
 
 const root = resolve(import.meta.dirname, '..');
 const publicDir = join(root, 'apps', 'web', 'public');
@@ -64,6 +64,10 @@ function publish(file: string, text: string): string {
   }
   if (file.endsWith('.md')) return absolutize(text, posix.dirname(file));
   return text;
+}
+
+for (const file of RETIRED_SITE_FILES) {
+  rmSync(join(publicDir, file), { force: true });
 }
 
 for (const file of PUBLISHED_FILES) {
