@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Crash tests for AI agents that move money: a sandboxed NEAR Intents 1Click API, 21 scripted failures, and a report card scored from ledger truth.",
   "license": "MIT",
-  "homepage": "https://github.com/0xmdrakib/AgentAirbag#readme",
+  "homepage": "https://agentairbag.rakibhq.xyz/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/0xmdrakib/AgentAirbag.git"

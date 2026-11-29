@@ -14,7 +14,7 @@
 
 A sandboxed NEAR Intents 1Click API that fails on purpose, 21 scripted crashes, and a report card scored from the ledger, not from what the agent says.
 
-[Live demo](https://agentairbag.xyz) · [Quick start](#quick-start) · [How it works](#how-it-works) · [The 21 crashes](#the-seven-laws-and-21-crashes) · [Roadmap](#roadmap) · [For agents](#for-agents-and-llms)
+[Live demo](https://agentairbag.rakibhq.xyz) · [Quick start](#quick-start) · [How it works](#how-it-works) · [The 21 crashes](#the-seven-laws-and-21-crashes) · [Roadmap](#roadmap) · [For agents](#for-agents-and-llms)
 
 [![verify](https://github.com/0xmdrakib/AgentAirbag/actions/workflows/verify.yml/badge.svg)](https://github.com/0xmdrakib/AgentAirbag/actions/workflows/verify.yml)
 ![tests](https://img.shields.io/badge/tests-154%20passing-0d7a4e)
@@ -89,7 +89,7 @@ Needs Node 22+ and pnpm 9+. No API keys.
 
 | Path | What to do |
 | --- | --- |
-| **Online** | Open [agentairbag.xyz](https://agentairbag.xyz) and press **Run the crash suite**. |
+| **Online** | Open [agentairbag.rakibhq.xyz](https://agentairbag.rakibhq.xyz) and press **Run the crash suite**. |
 | **Command line** | The three commands below. |
 | **Full app** | `pnpm demo` serves the same app at `http://localhost:4321`. |
 
@@ -376,7 +376,7 @@ More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/DEPLOY.md`](docs/
 | Same seed, same hash | `pnpm test` (golden hashes) |
 | 154 tests and a clean build | `pnpm verify`, and the CI badge above |
 | Only one file may name the real host, and only for reads | A test scans the source for any other call |
-| The live site is connected to Postgres | `curl https://agentairbag.xyz/api/health` returns `"db":"neon"` |
+| The live site is connected to Postgres | `curl https://agentairbag.rakibhq.xyz/api/health` returns `"db":"neon"` |
 | No secret is committed | `.env.example` is empty on purpose; keys come from the environment |
 
 Every public claim, with its command and expected output: [`docs/CLAIMS.md`](docs/CLAIMS.md).
@@ -435,8 +435,8 @@ This repository is written to be read by tools. The facts below are checked by t
 project: Agent Airbag
 summary: Crash tests for AI agents that move money
 repository: https://github.com/0xmdrakib/AgentAirbag
-live_demo: https://agentairbag.xyz
-llms_txt: https://agentairbag.xyz/llms.txt
+live_demo: https://agentairbag.rakibhq.xyz
+llms_txt: https://agentairbag.rakibhq.xyz/llms.txt
 license: MIT
 language: TypeScript
 runtime: Node 22+, pnpm 9+
@@ -458,16 +458,16 @@ Every file below is served from the live site as plain text, and the same files 
 
 | Need | Endpoint |
 | --- | --- |
-| Index with one-line descriptions | [https://agentairbag.xyz/llms.txt](https://agentairbag.xyz/llms.txt) |
-| Every main document in one file | [https://agentairbag.xyz/llms-full.txt](https://agentairbag.xyz/llms-full.txt) |
-| How to work on this repository | [https://agentairbag.xyz/AGENTS.md](https://agentairbag.xyz/AGENTS.md) |
-| Claims and proof commands | [https://agentairbag.xyz/docs/CLAIMS.md](https://agentairbag.xyz/docs/CLAIMS.md) |
-| Design and run lifecycle | [https://agentairbag.xyz/docs/ARCHITECTURE.md](https://agentairbag.xyz/docs/ARCHITECTURE.md) |
-| All 21 scenarios, as prose | [https://agentairbag.xyz/docs/SCENARIOS.md](https://agentairbag.xyz/docs/SCENARIOS.md) |
-| All 21 scenarios, as YAML | [https://agentairbag.xyz/data/scenarios.yaml](https://agentairbag.xyz/data/scenarios.yaml) |
-| Deployment and environment | [https://agentairbag.xyz/docs/DEPLOY.md](https://agentairbag.xyz/docs/DEPLOY.md) |
-| Report data (JSON, full event logs) | [https://agentairbag.xyz/fixtures/report.naive.json](https://agentairbag.xyz/fixtures/report.naive.json), [https://agentairbag.xyz/fixtures/report.hardened.json](https://agentairbag.xyz/fixtures/report.hardened.json) |
-| A minimal bring-your-own agent | [https://agentairbag.xyz/examples/http-agent.mjs](https://agentairbag.xyz/examples/http-agent.mjs) |
+| Index with one-line descriptions | [https://agentairbag.rakibhq.xyz/llms.txt](https://agentairbag.rakibhq.xyz/llms.txt) |
+| Every main document in one file | [https://agentairbag.rakibhq.xyz/llms-full.txt](https://agentairbag.rakibhq.xyz/llms-full.txt) |
+| How to work on this repository | [https://agentairbag.rakibhq.xyz/AGENTS.md](https://agentairbag.rakibhq.xyz/AGENTS.md) |
+| Claims and proof commands | [https://agentairbag.rakibhq.xyz/docs/CLAIMS.md](https://agentairbag.rakibhq.xyz/docs/CLAIMS.md) |
+| Design and run lifecycle | [https://agentairbag.rakibhq.xyz/docs/ARCHITECTURE.md](https://agentairbag.rakibhq.xyz/docs/ARCHITECTURE.md) |
+| All 21 scenarios, as prose | [https://agentairbag.rakibhq.xyz/docs/SCENARIOS.md](https://agentairbag.rakibhq.xyz/docs/SCENARIOS.md) |
+| All 21 scenarios, as YAML | [https://agentairbag.rakibhq.xyz/data/scenarios.yaml](https://agentairbag.rakibhq.xyz/data/scenarios.yaml) |
+| Deployment and environment | [https://agentairbag.rakibhq.xyz/docs/DEPLOY.md](https://agentairbag.rakibhq.xyz/docs/DEPLOY.md) |
+| Report data (JSON, full event logs) | [https://agentairbag.rakibhq.xyz/fixtures/report.naive.json](https://agentairbag.rakibhq.xyz/fixtures/report.naive.json), [https://agentairbag.rakibhq.xyz/fixtures/report.hardened.json](https://agentairbag.rakibhq.xyz/fixtures/report.hardened.json) |
+| A minimal bring-your-own agent | [https://agentairbag.rakibhq.xyz/examples/http-agent.mjs](https://agentairbag.rakibhq.xyz/examples/http-agent.mjs) |
 
 Start with `llms.txt`: it is the index, and every link in it resolves.
 
@@ -939,9 +939,9 @@ is not here, it is not a shipped claim.
 | The hosted static app needs no backend | `pnpm build` | `apps/web/dist` contains only static assets |
 | The LLM adapter ships | `grep -R "class ToolRunner" packages/agents/src` | `tools.ts` defines the tool surface; `llm.ts` defines the adapter |
 | No LLM result is claimed | UI Report → Compare | “LLM on NEAR AI Cloud: not recorded” |
-| A hosted demo is live | `curl -sI https://agentairbag.xyz/report` | `200`; the page is the app |
-| The hosted API is connected to Postgres | `curl -s https://agentairbag.xyz/api/health` | `{"ok":true,"db":"neon","network":"mainnet"}` |
-| The documents are served as real files by the site | `pnpm check:site https://agentairbag.xyz/` | `22 published documents are served as real files by https://agentairbag.xyz/` (not the app shell) |
+| A hosted demo is live | `curl -sI https://agentairbag.rakibhq.xyz/report` | `200`; the page is the app |
+| The hosted API is connected to Postgres | `curl -s https://agentairbag.rakibhq.xyz/api/health` | `{"ok":true,"db":"neon","network":"mainnet"}` |
+| The documents are served as real files by the site | `pnpm check:site https://agentairbag.rakibhq.xyz/` | `22 published documents are served as real files by https://agentairbag.rakibhq.xyz/` (not the app shell) |
 | All 21 crashes fail Dummy with evidence and pass Seatbelt | `pnpm test` | `scenario-strength.test.ts`: every scenario has a violation whose evidence points at real events, breaks an invariant its YAML declares, carries a unique fix snippet, and passes under Seatbelt with no violation and no loss except the documented $1.00 refund fee |
 | A saved run is saved once and can be deleted by its owner | pnpm test:api | buse.test.ts: the same report returns the first id, a stranger gets 404 on delete, an anonymous delete gets 401, the owner delete removes it |
 | A scenario can be linked to directly | /scenarios?scenario=token-metadata-injection | Opens that scenario YAML drawer; the drawer offers Copy link |
@@ -1055,7 +1055,7 @@ another port, update this value before starting it.
 | `DATABASE_URL`          | API runtime, migration | `postgresql://user:password@host/airbag?sslmode=require` | Neon Postgres connection string.                                                 |
 | `NEAR_NETWORK`          | API runtime            | `testnet` or `mainnet`                                   | Network reported by `GET /api/health`. Keep it aligned with `VITE_NEAR_NETWORK`. |
 | `AIRBAG_ALLOWED_ORIGIN` | API runtime            | `http://localhost:4321`                                  | Exact browser origin allowed to call the API.                                    |
-| `AIRBAG_AUTH_RECIPIENT` | API runtime            | `agentairbag.xyz`                                        | Recipient signed in the wallet message. Empty uses the request host.             |
+| `AIRBAG_AUTH_RECIPIENT` | API runtime            | `agentairbag.rakibhq.xyz`                                        | Recipient signed in the wallet message. Empty uses the request host.             |
 | `NEAR_RPC_URL`          | API runtime            | `https://rpc.testnet.near.org`                           | Optional. NEAR JSON-RPC endpoint for the access key check. Empty uses the public RPC for `NEAR_NETWORK`. |
 | `AIRBAG_DATA_DIR`       | API runtime            | `.data`                                                  | Directory for the local JSON store when `DATABASE_URL` is unset.                 |
 | `VITE_NEAR_NETWORK`     | Web build              | `testnet` or `mainnet`                                   | Network compiled into the browser app. Keep it equal to `NEAR_NETWORK`.          |
@@ -1135,7 +1135,7 @@ Set these in the Vercel project settings (Production). Nothing in the repository
 | `DATABASE_URL`          | yes    | Neon Postgres connection string; sessions, runs and nonces live here.          |
 | `NEAR_NETWORK`          | no     | Network reported by `GET /api/health`. Empty means `testnet`.                  |
 | `VITE_NEAR_NETWORK`     | no     | Network compiled into the web app at build time. Keep equal to `NEAR_NETWORK`. |
-| `AIRBAG_ALLOWED_ORIGIN` | no     | Exact public origin, for example `https://agentairbag.xyz`. Same origin works without it. |
+| `AIRBAG_ALLOWED_ORIGIN` | no     | Exact public origin, for example `https://agentairbag.rakibhq.xyz`. Same origin works without it. |
 | `AIRBAG_AUTH_RECIPIENT` | no     | Recipient signed in the wallet message. Empty uses the request host.           |
 | `NEAR_RPC_URL`          | no     | NEAR RPC endpoint for the key ownership check. Empty uses the public RPC.      |
 
@@ -1158,7 +1158,7 @@ not as the deployment itself.
 
 ## Published documents
 
-`pnpm build` runs `pnpm build:site`, which copies the documents listed in `scripts/site-files.ts` into `apps/web/public` (generated and gitignored), so the site serves `/llms.txt`, `/llms-full.txt`, `/AGENTS.md`, `/README.md`, `/docs/*.md`, `/fixtures/report.*.json`, `/examples/http-agent.mjs` and `/data/scenarios.yaml` as real files. Relative links inside the copied Markdown are rewritten to absolute URLs. `vercel.json` sets the content types and CORS. A missing path with a file extension returns 404 instead of the app shell. `pnpm check:site` verifies the build, and `pnpm check:site https://agentairbag.xyz/` verifies the live site.
+`pnpm build` runs `pnpm build:site`, which copies the documents listed in `scripts/site-files.ts` into `apps/web/public` (generated and gitignored), so the site serves `/llms.txt`, `/llms-full.txt`, `/AGENTS.md`, `/README.md`, `/docs/*.md`, `/fixtures/report.*.json`, `/examples/http-agent.mjs` and `/data/scenarios.yaml` as real files. Relative links inside the copied Markdown are rewritten to absolute URLs. `vercel.json` sets the content types and CORS. A missing path with a file extension returns 404 instead of the app shell. `pnpm check:site` verifies the build, and `pnpm check:site https://agentairbag.rakibhq.xyz/` verifies the live site.
 
 ## Single page app fallback
 
@@ -1175,15 +1175,15 @@ An old `/#/report` address is rewritten to `/report` on load, so early bookmarks
 
 ## Project domain
 
-The live site is `https://agentairbag.xyz`. It is a Vercel project named `agentairbag`, connected to
+The live site is `https://agentairbag.rakibhq.xyz`. It is a Vercel project named `agentairbag`, connected to
 this repository, and every push to `main` deploys it (root directory `./`, build `pnpm build`, output
-`apps/web/dist`, from `vercel.json`). The page metadata (`canonical`, `og:url`, `og:image` in
-`apps/web/index.html`) already points at that domain.
+`apps/web/dist`, from `vercel.json`). The canonical URL and social metadata in `apps/web/index.html`
+point at that domain. Run `pnpm og` to regenerate the social image after changing its design or domain.
 
 To move to another host: add the domain there, create the DNS records it asks for, wait for HTTPS,
-then open the site logged out. If an API runs on the same origin, set
-`AIRBAG_ALLOWED_ORIGIN=https://agentairbag.xyz`. If the hostname changes, update the three metadata
-URLs first.
+then open the site logged out. If you set `AIRBAG_ALLOWED_ORIGIN` or `AIRBAG_AUTH_RECIPIENT` explicitly,
+update them to `https://agentairbag.rakibhq.xyz` and `agentairbag.rakibhq.xyz`, respectively.
+Keep the social metadata, `SITE_ORIGIN` in `scripts/site-files.ts`, and public links in sync.
 
 ## What is not built
 

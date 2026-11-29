@@ -1,6 +1,6 @@
 /**
  * Copies the published documents into apps/web/public so the static build serves them at
- * stable URLs (https://agentairbag.xyz/llms.txt, /AGENTS.md, /docs/CLAIMS.md, ...), and writes
+ * stable URLs (https://agentairbag.rakibhq.xyz/llms.txt, /AGENTS.md, /docs/CLAIMS.md, ...), and writes
  * /data/scenarios.yaml, all 21 scenarios in one YAML stream.
  *
  * Relative links inside the copied Markdown are rewritten to absolute URLs, because a file served

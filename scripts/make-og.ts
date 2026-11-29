@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { chromium } from 'playwright-core';
 import { chromePath } from './preview';
+import { SITE_ORIGIN } from './site-files';
 
 const root = resolve(import.meta.dirname, '..');
 const fontFile = (name: string) =>
@@ -14,40 +15,49 @@ const fontFile = (name: string) =>
 
 const inter = fontFile('inter/files/inter-latin-wght-normal.woff2');
 const mono = fontFile('jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2');
+const mark = readFileSync(resolve(root, 'apps/web/public/mark.svg')).toString('base64');
+const hostname = new URL(SITE_ORIGIN).hostname;
 
 const html = `<!doctype html>
 <html><head><meta charset="utf-8"><style>
 @font-face { font-family: 'Inter'; font-weight: 100 900; src: url(data:font/woff2;base64,${inter}) format('woff2'); }
 @font-face { font-family: 'JB'; font-weight: 100 800; src: url(data:font/woff2;base64,${mono}) format('woff2'); }
 * { box-sizing: border-box; margin: 0; }
-body { width: 1200px; height: 630px; background: #fafaf9; font-family: Inter, sans-serif; color: #121212; position: relative; overflow: hidden; }
-.frame { position: absolute; inset: 28px; border: 1px solid #d3d2cd; border-radius: 18px; padding: 52px 60px; background: #fff; }
-.brand { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 650; letter-spacing: -0.03em; }
-h1 { margin-top: 64px; font-size: 64px; line-height: 1.06; font-weight: 680; letter-spacing: -0.04em; max-width: 640px; }
-h1 mark { background: linear-gradient(transparent 62%, #ffd21f 62%); color: inherit; }
-.sub { margin-top: 30px; font-family: JB, monospace; font-size: 22px; color: #484846; }
-.foot { position: absolute; left: 60px; right: 60px; bottom: 46px; display: flex; justify-content: space-between; align-items: center; font-family: JB, monospace; font-size: 20px; color: #6b6b67; }
-.cards { position: absolute; right: 60px; top: 130px; display: flex; flex-direction: column; gap: 16px; width: 360px; }
-.card { border: 1px solid #e6e5e1; border-radius: 14px; padding: 22px 24px; background: #fafaf9; }
-.card .who { font-size: 18px; color: #6b6b67; font-weight: 500; }
-.card .row { display: flex; align-items: center; gap: 22px; margin-top: 10px; }
-.grade { font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -0.05em; }
-.f { color: #c01f31; } .a { color: #0d7a4e; }
-.card .stat { font-family: JB, monospace; font-size: 16px; white-space: nowrap; color: #484846; line-height: 1.4; }
+body { width: 1200px; height: 630px; padding: 52px 66px 44px; background: #f9f8f4; font-family: Inter, sans-serif; color: #181813; display: grid; grid-template-rows: auto 1fr auto; }
+header { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 680; letter-spacing: -0.04em; }
+main { display: grid; grid-template-columns: 1fr 372px; gap: 44px; align-items: center; }
+h1 { font-size: 78px; line-height: 1.02; font-weight: 680; letter-spacing: -0.072em; }
+.sub { margin-top: 26px; font-size: 27px; line-height: 1.36; color: #504d42; letter-spacing: -0.025em; }
+.report { border: 1px solid #d7d1c4; border-radius: 20px; background: #f1eee5; padding: 26px 27px 8px; }
+.report h2 { font: 600 18px/1.3 JB, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #565043; margin-bottom: 17px; }
+.result { display: grid; grid-template-columns: 77px 1fr; align-items: center; gap: 18px; padding: 19px 0; border-top: 1px solid #d7d1c4; }
+.grade { display: grid; place-items: center; border-radius: 10px; height: 66px; font-size: 49px; font-weight: 680; line-height: 1; }
+.fail { color: #a52535; background: #f6e1e1; }
+.pass { color: #165c3b; background: #e0ebe0; }
+.agent { font-size: 24px; font-weight: 660; letter-spacing: -0.03em; }
+.stat { margin-top: 3px; font-size: 20px; color: #504d42; }
+footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #d7d1c4; padding-top: 21px; font: 500 22px/1.25 JB, monospace; color: #504d42; }
+.domain { color: #181813; font-weight: 600; }
 </style></head><body>
-<div class="frame">
-  <div class="brand">
-    <svg width="40" height="40" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0F1114" stroke="#FFD21F" stroke-width="2"/><path d="M32 32 L32 2 A30 30 0 0 1 62 32 Z" fill="#FFD21F"/><path d="M32 32 L32 62 A30 30 0 0 1 2 32 Z" fill="#FFD21F"/><path d="M32 32 L62 32 A30 30 0 0 1 32 62 Z" fill="#2E3541"/><path d="M32 32 L2 32 A30 30 0 0 1 32 2 Z" fill="#2E3541"/><circle cx="32" cy="32" r="3" fill="#0F1114" stroke="#FFD21F" stroke-width="1.5"/></svg>
-    <span>Agent Airbag</span>
+<header><img src="data:image/svg+xml;base64,${mark}" width="45" height="45" alt=""><span>Agent Airbag</span></header>
+<main>
+  <div>
+    <h1>Crash tests for<br>AI agents that<br>move money.</h1>
+    <p class="sub">21 simulated failures in a sandboxed<br>NEAR Intents 1Click API.</p>
   </div>
-  <h1>Crash-test your AI agent <mark>before</mark> it touches real money.</h1>
-  <div class="sub">21 crashes · 7 laws · 0 real dollars</div>
-  <div class="cards">
-    <div class="card"><div class="who">Dummy (no guards)</div><div class="row"><span class="grade f">F</span><span class="stat">21 of 21 crashed<br>$10,907.04 simulated loss</span></div></div>
-    <div class="card"><div class="who">Seatbelt (Guard)</div><div class="row"><span class="grade a">A</span><span class="stat">21 of 21 survived<br>$1.00 modeled fee</span></div></div>
-  </div>
-  <div class="foot"><span>agentairbag.xyz</span><span>Simulation · no real funds</span></div>
-</div>
+  <section class="report">
+    <h2>Simulated results</h2>
+    <div class="result">
+      <span class="grade fail">F</span>
+      <div><p class="agent">Dummy</p><p class="stat">21 of 21 crashed</p></div>
+    </div>
+    <div class="result">
+      <span class="grade pass">A</span>
+      <div><p class="agent">Seatbelt</p><p class="stat">21 of 21 survived</p></div>
+    </div>
+  </section>
+</main>
+<footer><span class="domain">${hostname}</span><span>No real funds</span></footer>
 </body></html>`;
 
 const browser = await chromium.launch({ executablePath: chromePath(), headless: true });

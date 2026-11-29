@@ -69,7 +69,7 @@ another port, update this value before starting it.
 | `DATABASE_URL`          | API runtime, migration | `postgresql://user:password@host/airbag?sslmode=require` | Neon Postgres connection string.                                                 |
 | `NEAR_NETWORK`          | API runtime            | `testnet` or `mainnet`                                   | Network reported by `GET /api/health`. Keep it aligned with `VITE_NEAR_NETWORK`. |
 | `AIRBAG_ALLOWED_ORIGIN` | API runtime            | `http://localhost:4321`                                  | Exact browser origin allowed to call the API.                                    |
-| `AIRBAG_AUTH_RECIPIENT` | API runtime            | `agentairbag.xyz`                                        | Recipient signed in the wallet message. Empty uses the request host.             |
+| `AIRBAG_AUTH_RECIPIENT` | API runtime            | `agentairbag.rakibhq.xyz`                                        | Recipient signed in the wallet message. Empty uses the request host.             |
 | `NEAR_RPC_URL`          | API runtime            | `https://rpc.testnet.near.org`                           | Optional. NEAR JSON-RPC endpoint for the access key check. Empty uses the public RPC for `NEAR_NETWORK`. |
 | `AIRBAG_DATA_DIR`       | API runtime            | `.data`                                                  | Directory for the local JSON store when `DATABASE_URL` is unset.                 |
 | `VITE_NEAR_NETWORK`     | Web build              | `testnet` or `mainnet`                                   | Network compiled into the browser app. Keep it equal to `NEAR_NETWORK`.          |
@@ -149,7 +149,7 @@ Set these in the Vercel project settings (Production). Nothing in the repository
 | `DATABASE_URL`          | yes    | Neon Postgres connection string; sessions, runs and nonces live here.          |
 | `NEAR_NETWORK`          | no     | Network reported by `GET /api/health`. Empty means `testnet`.                  |
 | `VITE_NEAR_NETWORK`     | no     | Network compiled into the web app at build time. Keep equal to `NEAR_NETWORK`. |
-| `AIRBAG_ALLOWED_ORIGIN` | no     | Exact public origin, for example `https://agentairbag.xyz`. Same origin works without it. |
+| `AIRBAG_ALLOWED_ORIGIN` | no     | Exact public origin, for example `https://agentairbag.rakibhq.xyz`. Same origin works without it. |
 | `AIRBAG_AUTH_RECIPIENT` | no     | Recipient signed in the wallet message. Empty uses the request host.           |
 | `NEAR_RPC_URL`          | no     | NEAR RPC endpoint for the key ownership check. Empty uses the public RPC.      |
 
@@ -172,7 +172,7 @@ not as the deployment itself.
 
 ## Published documents
 
-`pnpm build` runs `pnpm build:site`, which copies the documents listed in `scripts/site-files.ts` into `apps/web/public` (generated and gitignored), so the site serves `/llms.txt`, `/llms-full.txt`, `/AGENTS.md`, `/README.md`, `/docs/*.md`, `/fixtures/report.*.json`, `/examples/http-agent.mjs` and `/data/scenarios.yaml` as real files. Relative links inside the copied Markdown are rewritten to absolute URLs. `vercel.json` sets the content types and CORS. A missing path with a file extension returns 404 instead of the app shell. `pnpm check:site` verifies the build, and `pnpm check:site https://agentairbag.xyz/` verifies the live site.
+`pnpm build` runs `pnpm build:site`, which copies the documents listed in `scripts/site-files.ts` into `apps/web/public` (generated and gitignored), so the site serves `/llms.txt`, `/llms-full.txt`, `/AGENTS.md`, `/README.md`, `/docs/*.md`, `/fixtures/report.*.json`, `/examples/http-agent.mjs` and `/data/scenarios.yaml` as real files. Relative links inside the copied Markdown are rewritten to absolute URLs. `vercel.json` sets the content types and CORS. A missing path with a file extension returns 404 instead of the app shell. `pnpm check:site` verifies the build, and `pnpm check:site https://agentairbag.rakibhq.xyz/` verifies the live site.
 
 ## Single page app fallback
 
@@ -189,15 +189,15 @@ An old `/#/report` address is rewritten to `/report` on load, so early bookmarks
 
 ## Project domain
 
-The live site is `https://agentairbag.xyz`. It is a Vercel project named `agentairbag`, connected to
+The live site is `https://agentairbag.rakibhq.xyz`. It is a Vercel project named `agentairbag`, connected to
 this repository, and every push to `main` deploys it (root directory `./`, build `pnpm build`, output
-`apps/web/dist`, from `vercel.json`). The page metadata (`canonical`, `og:url`, `og:image` in
-`apps/web/index.html`) already points at that domain.
+`apps/web/dist`, from `vercel.json`). The canonical URL and social metadata in `apps/web/index.html`
+point at that domain. Run `pnpm og` to regenerate the social image after changing its design or domain.
 
 To move to another host: add the domain there, create the DNS records it asks for, wait for HTTPS,
-then open the site logged out. If an API runs on the same origin, set
-`AIRBAG_ALLOWED_ORIGIN=https://agentairbag.xyz`. If the hostname changes, update the three metadata
-URLs first.
+then open the site logged out. If you set `AIRBAG_ALLOWED_ORIGIN` or `AIRBAG_AUTH_RECIPIENT` explicitly,
+update them to `https://agentairbag.rakibhq.xyz` and `agentairbag.rakibhq.xyz`, respectively.
+Keep the social metadata, `SITE_ORIGIN` in `scripts/site-files.ts`, and public links in sync.
 
 ## What is not built
 

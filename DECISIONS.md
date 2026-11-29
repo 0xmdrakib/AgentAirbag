@@ -217,7 +217,7 @@ on load. Vite's `base` is now `/`.
 **The agent-facing files are published at the site root, not only in the repository.** `llms.txt`,
 `llms-full.txt`, `AGENTS.md`, the docs, the two reports and the scenarios (as one YAML file) are
 copied into the static build by `pnpm build:site`. Alternatives: link to raw.githubusercontent.com
-only. Reason: `agentairbag.xyz/llms.txt` is the address an agent will try first, and before this the
+only. Reason: `agentairbag.rakibhq.xyz/llms.txt` is the address an agent will try first, and before this the
 SPA rewrite answered it with the app shell and a 200, which is worse than a 404. The rewrite now skips
 paths with a file extension, `vercel.json` sets content types, and `pnpm check:site` (part of
 `verify`) fails if a published file is missing or is the app shell.
@@ -261,7 +261,7 @@ fixed-window limits kept in Postgres so every serverless instance shares one cou
 10 sessions per account with the oldest removed, a 16 KB cap on sign-in bodies, a refusal of browser
 POSTs that name a foreign origin, and `Cache-Control: no-store` on /api. If the counter store fails the
 request goes through, because refusing real users is the worse failure. The first version keyed the
-limits on Vercel's forwarded address, but agentairbag.xyz is proxied by Cloudflare, so that address is
+limits on Vercel's forwarded address, but the project domain is proxied by Cloudflare, so that address is
 a Cloudflare edge shared by every visitor of a region and one limit would have covered them all (found
 by comparing the stored bucket name with the hash of the caller's own address); the key now reads
 CF-Connecting-IP first. A strict CSP and
@@ -321,7 +321,7 @@ network.
 ## Name: Agent Airbag
 
 **The product name is Agent Airbag; Airbag is the short form.** The maintainer chose it with the
-domain `agentairbag.xyz`. The full name appears in the page titles, header and footer wordmark,
+domain (now `agentairbag.rakibhq.xyz`). The full name appears in the page titles, header and footer wordmark,
 social metadata, preview image, README title, sandbox page, CLI banner and the wallet sign-in
 message. Running prose and error messages keep the short form. Internal identifiers stay as they
 are: the `@airbag/*` packages, the `pnpm airbag` command, `AIRBAG_*` variables, the

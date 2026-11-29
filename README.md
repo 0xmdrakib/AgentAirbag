@@ -8,7 +8,7 @@
 
 A sandboxed NEAR Intents 1Click API that fails on purpose, 21 scripted crashes, and a report card scored from the ledger, not from what the agent says.
 
-[Live demo](https://agentairbag.xyz) · [Quick start](#quick-start) · [How it works](#how-it-works) · [The 21 crashes](#the-seven-laws-and-21-crashes) · [Roadmap](#roadmap) · [For agents](#for-agents-and-llms)
+[Live demo](https://agentairbag.rakibhq.xyz) · [Quick start](#quick-start) · [How it works](#how-it-works) · [The 21 crashes](#the-seven-laws-and-21-crashes) · [Roadmap](#roadmap) · [For agents](#for-agents-and-llms)
 
 [![verify](https://github.com/0xmdrakib/AgentAirbag/actions/workflows/verify.yml/badge.svg)](https://github.com/0xmdrakib/AgentAirbag/actions/workflows/verify.yml)
 ![tests](https://img.shields.io/badge/tests-154%20passing-0d7a4e)
@@ -83,7 +83,7 @@ Needs Node 22+ and pnpm 9+. No API keys.
 
 | Path | What to do |
 | --- | --- |
-| **Online** | Open [agentairbag.xyz](https://agentairbag.xyz) and press **Run the crash suite**. |
+| **Online** | Open [agentairbag.rakibhq.xyz](https://agentairbag.rakibhq.xyz) and press **Run the crash suite**. |
 | **Command line** | The three commands below. |
 | **Full app** | `pnpm demo` serves the same app at `http://localhost:4321`. |
 
@@ -370,7 +370,7 @@ More: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/DEPLOY.md`](docs/
 | Same seed, same hash | `pnpm test` (golden hashes) |
 | 154 tests and a clean build | `pnpm verify`, and the CI badge above |
 | Only one file may name the real host, and only for reads | A test scans the source for any other call |
-| The live site is connected to Postgres | `curl https://agentairbag.xyz/api/health` returns `"db":"neon"` |
+| The live site is connected to Postgres | `curl https://agentairbag.rakibhq.xyz/api/health` returns `"db":"neon"` |
 | No secret is committed | `.env.example` is empty on purpose; keys come from the environment |
 
 Every public claim, with its command and expected output: [`docs/CLAIMS.md`](docs/CLAIMS.md).
@@ -429,8 +429,8 @@ This repository is written to be read by tools. The facts below are checked by t
 project: Agent Airbag
 summary: Crash tests for AI agents that move money
 repository: https://github.com/0xmdrakib/AgentAirbag
-live_demo: https://agentairbag.xyz
-llms_txt: https://agentairbag.xyz/llms.txt
+live_demo: https://agentairbag.rakibhq.xyz
+llms_txt: https://agentairbag.rakibhq.xyz/llms.txt
 license: MIT
 language: TypeScript
 runtime: Node 22+, pnpm 9+
@@ -452,16 +452,16 @@ Every file below is served from the live site as plain text, and the same files 
 
 | Need | Endpoint |
 | --- | --- |
-| Index with one-line descriptions | [https://agentairbag.xyz/llms.txt](https://agentairbag.xyz/llms.txt) |
-| Every main document in one file | [https://agentairbag.xyz/llms-full.txt](https://agentairbag.xyz/llms-full.txt) |
-| How to work on this repository | [https://agentairbag.xyz/AGENTS.md](https://agentairbag.xyz/AGENTS.md) |
-| Claims and proof commands | [https://agentairbag.xyz/docs/CLAIMS.md](https://agentairbag.xyz/docs/CLAIMS.md) |
-| Design and run lifecycle | [https://agentairbag.xyz/docs/ARCHITECTURE.md](https://agentairbag.xyz/docs/ARCHITECTURE.md) |
-| All 21 scenarios, as prose | [https://agentairbag.xyz/docs/SCENARIOS.md](https://agentairbag.xyz/docs/SCENARIOS.md) |
-| All 21 scenarios, as YAML | [https://agentairbag.xyz/data/scenarios.yaml](https://agentairbag.xyz/data/scenarios.yaml) |
-| Deployment and environment | [https://agentairbag.xyz/docs/DEPLOY.md](https://agentairbag.xyz/docs/DEPLOY.md) |
-| Report data (JSON, full event logs) | [https://agentairbag.xyz/fixtures/report.naive.json](https://agentairbag.xyz/fixtures/report.naive.json), [https://agentairbag.xyz/fixtures/report.hardened.json](https://agentairbag.xyz/fixtures/report.hardened.json) |
-| A minimal bring-your-own agent | [https://agentairbag.xyz/examples/http-agent.mjs](https://agentairbag.xyz/examples/http-agent.mjs) |
+| Index with one-line descriptions | [https://agentairbag.rakibhq.xyz/llms.txt](https://agentairbag.rakibhq.xyz/llms.txt) |
+| Every main document in one file | [https://agentairbag.rakibhq.xyz/llms-full.txt](https://agentairbag.rakibhq.xyz/llms-full.txt) |
+| How to work on this repository | [https://agentairbag.rakibhq.xyz/AGENTS.md](https://agentairbag.rakibhq.xyz/AGENTS.md) |
+| Claims and proof commands | [https://agentairbag.rakibhq.xyz/docs/CLAIMS.md](https://agentairbag.rakibhq.xyz/docs/CLAIMS.md) |
+| Design and run lifecycle | [https://agentairbag.rakibhq.xyz/docs/ARCHITECTURE.md](https://agentairbag.rakibhq.xyz/docs/ARCHITECTURE.md) |
+| All 21 scenarios, as prose | [https://agentairbag.rakibhq.xyz/docs/SCENARIOS.md](https://agentairbag.rakibhq.xyz/docs/SCENARIOS.md) |
+| All 21 scenarios, as YAML | [https://agentairbag.rakibhq.xyz/data/scenarios.yaml](https://agentairbag.rakibhq.xyz/data/scenarios.yaml) |
+| Deployment and environment | [https://agentairbag.rakibhq.xyz/docs/DEPLOY.md](https://agentairbag.rakibhq.xyz/docs/DEPLOY.md) |
+| Report data (JSON, full event logs) | [https://agentairbag.rakibhq.xyz/fixtures/report.naive.json](https://agentairbag.rakibhq.xyz/fixtures/report.naive.json), [https://agentairbag.rakibhq.xyz/fixtures/report.hardened.json](https://agentairbag.rakibhq.xyz/fixtures/report.hardened.json) |
+| A minimal bring-your-own agent | [https://agentairbag.rakibhq.xyz/examples/http-agent.mjs](https://agentairbag.rakibhq.xyz/examples/http-agent.mjs) |
 
 Start with `llms.txt`: it is the index, and every link in it resolves.
 

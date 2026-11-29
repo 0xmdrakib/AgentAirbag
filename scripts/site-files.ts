@@ -1,9 +1,9 @@
 /**
  * The documents published on the website next to the app, so that
- * https://agentairbag.xyz/llms.txt and friends return the real file.
+ * https://agentairbag.rakibhq.xyz/llms.txt and friends return the real file.
  * Each entry is a repository path that is served at the same path on the site.
  */
-export const SITE_ORIGIN = 'https://agentairbag.xyz/';
+export const SITE_ORIGIN = 'https://agentairbag.rakibhq.xyz/';
 
 export const PUBLISHED_FILES: string[] = [
   'llms.txt',
