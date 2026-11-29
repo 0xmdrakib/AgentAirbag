@@ -1,7 +1,6 @@
 import type { ComponentProps } from 'react';
 import {
   ArrowRight,
-  ArrowUp,
   Bookmark,
   Check,
   ChevronDown,
@@ -45,7 +44,6 @@ export const AlertIcon = fromLucide(TriangleAlert);
 export const PlayIcon = fromLucide(Play);
 export const PauseIcon = fromLucide(Pause);
 export const ArrowRightIcon = fromLucide(ArrowRight);
-export const ArrowUpIcon = fromLucide(ArrowUp);
 export const CopyIcon = fromLucide(Copy);
 export const DownloadIcon = fromLucide(Download);
 export const ShareIcon = fromLucide(Share2);

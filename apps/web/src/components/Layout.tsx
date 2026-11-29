@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { cx } from '../lib/format';
 import { MarkerLogo } from './MarkerLogo';
-import { ArrowUpIcon, MenuIcon, XIcon } from './Icons';
+import { MenuIcon, XIcon } from './Icons';
 import { WalletButton } from './WalletButton';
 
 const NAV = [
@@ -108,9 +108,6 @@ export function Layout({ route, children }: { route: string; children: ReactNode
         </div>
         <div className="container footer-bottom">
           <span>© 2026 Md. Rakib • made with love and passion.</span>
-          <a href="#main" className="to-top">
-            Back to top <ArrowUpIcon size={14} />
-          </a>
         </div>
       </footer>
     </div>

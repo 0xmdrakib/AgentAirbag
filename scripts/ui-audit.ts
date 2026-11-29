@@ -92,9 +92,20 @@ for (const theme of themes) {
               );
           }
         }
+        const footerItems = document.querySelectorAll(
+          '.app-footer .footer-brand, .app-footer .footer-note, .app-footer .footer-links, .app-footer .footer-bottom > span',
+        );
+        const footerCentered =
+          footerItems.length === 4 &&
+          Array.from(footerItems).every((item) => {
+            const { left, right } = item.getBoundingClientRect();
+            return Math.abs((left + right - doc.clientWidth) / 2) <= 2;
+          });
         return {
           overflow,
+          footerCentered,
           footerCredit: document.querySelector('.app-footer .footer-bottom > span')?.textContent,
+          footerHasTopLink: Boolean(document.querySelector('.app-footer a[href="#main"]')),
           small: [...new Set(small)],
           clipped: [...new Set(clipped)],
           tiny: [...new Set(tiny)],
@@ -103,6 +114,8 @@ for (const theme of themes) {
       const label = `${theme}/${route.name}@${width}`;
       if (result.footerCredit !== footerCredit)
         problems.push(`${label}: footer credit is missing or incorrect`);
+      if (!result.footerCentered) problems.push(`${label}: footer items are off-center`);
+      if (result.footerHasTopLink) problems.push(`${label}: footer still links back to the top`);
       if (result.overflow > 1) problems.push(`${label}: horizontal overflow ${result.overflow}px`);
       if (result.small.length)
         problems.push(`${label}: text <12px → ${result.small.slice(0, 4).join(' | ')}`);

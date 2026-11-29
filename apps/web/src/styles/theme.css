@@ -696,9 +696,14 @@ dialog::backdrop {
   border-top: 0;
   background: var(--footer-bg);
   color: var(--footer-text);
+  text-align: center;
 }
 
 .app-footer .footer-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(24px, 4vw, 40px);
   padding-block: clamp(56px, 7vw, 96px) clamp(32px, 4vw, 56px);
 }
 
@@ -710,8 +715,13 @@ dialog::backdrop {
 .app-footer .footer-note {
   max-width: 44ch;
   margin-top: 20px;
+  margin-inline: auto;
   color: var(--footer-muted);
   font-size: 16px;
+}
+
+.app-footer .footer-links {
+  justify-content: center;
 }
 
 .app-footer .footer-links a {
@@ -729,10 +739,6 @@ dialog::backdrop {
   border-top: 1px solid var(--footer-line);
   color: var(--footer-muted);
   font-size: 14px;
-}
-
-.app-footer .to-top {
-  color: var(--footer-text);
 }
 
 /* Shared fallback states and code panels inherit the same hierarchy as the main screens. */

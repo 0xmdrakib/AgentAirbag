@@ -366,10 +366,6 @@ pre,
 }
 
 .footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
   padding: 20px 0 32px;
   border-top: 1px solid var(--line);
   color: var(--text-3);
@@ -4521,11 +4517,6 @@ pre,
     padding: 20px;
   }
   
-  .footer-bottom {
-    flex-direction: column;
-    gap: 6px;
-  }
-  
   .toast {
     bottom: 16px;
   }
@@ -5152,15 +5143,7 @@ pre,
   margin-left: 8px;
 }
 
-/* Footer: one row */
-
-.footer-main {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 40px;
-  padding: 48px 0 32px;
-}
+/* Footer content */
 
 .footer-brand {
   display: inline-flex;
@@ -5284,12 +5267,6 @@ pre,
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-  }
-  
-  .footer-main {
-    flex-direction: column;
-    gap: 24px;
-    padding-top: 40px;
   }
   
   .run-terminal {
@@ -5510,20 +5487,6 @@ pre,
   text-decoration-color: currentColor;
 }
 
-/* Back to top in the footer. */
-.to-top {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--text-3);
-  font-size: 13.5px;
-  font-weight: 500;
-}
-
-.to-top:hover {
-  color: var(--text);
-}
-
 @media (max-width: 900px) {
   
   .page-lab > .landing-hero::before {
@@ -5667,7 +5630,6 @@ pre,
   .library-yaml,
   .replay-switch-hint,
   .compare-link,
-  .to-top,
   .footer-links a,
   .section-nav a,
   .btn-sm,
@@ -5680,8 +5642,7 @@ pre,
   .btn-sm {
     min-width: 44px;
   }
-  .footer-links a,
-  .to-top {
+  .footer-links a {
     display: inline-flex;
     align-items: center;
   }
