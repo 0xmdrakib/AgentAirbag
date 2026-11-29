@@ -16,7 +16,7 @@ is not here, it is not a shipped claim.
 | Every report fixture validates against the schema | `pnpm test` | `report fixtures` suite passes |
 | Guard returns allow / warn / block with reasons | `pnpm test` | `Airbag Guard` suite passes (41 tests in `packages/guard`) |
 | A cassette response hash drift is caught | `pnpm test` | `fails loudly when a sandbox response drifts from the recording` passes |
-| No dependency advisory reaches the server or core | `pnpm audit --prod` | Three advisories (secp256k1, base-x, elliptic), every path starting at `apps/web > @near-wallet-selector/*`, the browser wallet libraries. Five more entries list no path in this install. See `docs/SECURITY.md` |
+| No dependency advisory reaches the server or core | `pnpm audit --prod` | Three advisories (secp256k1, base-x, elliptic), every path starting at `apps/web > @near-wallet-selector/*`, the browser wallet libraries. Five more entries list no path in this install. See `docs/SECURITY_NOTES.md` |
 | Sign-in and saving are rate limited, and storage per account is capped | `pnpm test:api` | `abuse.test.ts` passes: 429 with `Retry-After` past the limit, a fresh window after a minute, no blocking when the counter fails, 50 runs and 10 sessions per account, foreign-origin POST refused |
 | The attack demo blocks the injected transfer | `pnpm demo:attack` | Unguarded loss `$9995.46`; guarded blocks with `TAINTED_VALUE`, still completes the swap and ends `PASS · $0.00` |
 | The demo runs offline after install | `pnpm demo` (disconnect the network after `pnpm install`) | Report card at the printed URL; no API calls |

@@ -17,7 +17,7 @@ Status: the demo is live at https://agentairbag.rakibhq.xyz (static app, one ser
 - [Generated facts](https://agentairbag.rakibhq.xyz/docs/FACTS.md): grades, losses and counts produced by code
 - [Verified facts](https://agentairbag.rakibhq.xyz/docs/VERIFIED_FACTS.md): what was checked against live NEAR Intents responses and when
 - [Deploy and wallet setup](https://agentairbag.rakibhq.xyz/docs/DEPLOY.md): static hosting, the API function, Neon, environment variables
-- [Security notes](https://agentairbag.rakibhq.xyz/docs/SECURITY.md): what is stored, rate limits, session and save controls, what is not covered
+- [Security notes](https://agentairbag.rakibhq.xyz/docs/SECURITY_NOTES.md): what is stored, rate limits, session and save controls, what is not covered
 - [Design system](https://agentairbag.rakibhq.xyz/docs/DESIGN.md): shared visual primitives, page structure and alternate-state UI checks
 
 ## Data

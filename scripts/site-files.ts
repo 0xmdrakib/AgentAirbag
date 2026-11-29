@@ -16,7 +16,7 @@ export const PUBLISHED_FILES: string[] = [
   'docs/FACTS.md',
   'docs/VERIFIED_FACTS.md',
   'docs/DEPLOY.md',
-  'docs/SECURITY.md',
+  'docs/SECURITY_NOTES.md',
   'docs/DESIGN.md',
   'docs/DEMO_SCRIPT.md',
   'docs/HACKATHON.md',
@@ -30,4 +30,4 @@ export const PUBLISHED_FILES: string[] = [
 export const GENERATED_SITE_FILES: string[] = ['data/scenarios.yaml'];
 
 /** Remove generated copies left behind by builds of older revisions. */
-export const RETIRED_SITE_FILES = ['AGENTS.md', 'BUILD_LOG.md', 'DECISIONS.md'];
+export const RETIRED_SITE_FILES = ['AGENTS.md', 'BUILD_LOG.md', 'DECISIONS.md', 'docs/SECURITY.md'];
