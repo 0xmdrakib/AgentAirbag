@@ -22,6 +22,7 @@ const ROUTES = [
   { name: 'connect', path: 'connect' },
 ];
 const themes = ['light']; // the UI ships a single light theme
+const footerCredit = '© 2026 Md. Rakib • made with love and passion.';
 const auditDir = process.env.AIRBAG_AUDIT_DIR ?? join(tmpdir(), 'airbag-audit');
 const shots = process.env.AUDIT_SHOTS !== '0';
 
@@ -93,12 +94,15 @@ for (const theme of themes) {
         }
         return {
           overflow,
+          footerCredit: document.querySelector('.app-footer .footer-bottom > span')?.textContent,
           small: [...new Set(small)],
           clipped: [...new Set(clipped)],
           tiny: [...new Set(tiny)],
         };
       });
       const label = `${theme}/${route.name}@${width}`;
+      if (result.footerCredit !== footerCredit)
+        problems.push(`${label}: footer credit is missing or incorrect`);
       if (result.overflow > 1) problems.push(`${label}: horizontal overflow ${result.overflow}px`);
       if (result.small.length)
         problems.push(`${label}: text <12px → ${result.small.slice(0, 4).join(' | ')}`);

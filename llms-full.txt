@@ -4,11 +4,13 @@
 
 <!-- file: README.md -->
 
-**Agent Airbag**
+# Agent Airbag
 
-Agent Airbag crash-tests AI agents that move money using a sandboxed replica of the NEAR Intents 1Click API. It reproduces 21 scripted failures and shows how each agent responds. No real funds move.
+Agent Airbag tests AI agents that move money against 21 scripted failures in a simulated NEAR Intents 1Click API.
 
-**Live app:** <https://agentairbag.rakibhq.xyz/>
+**Live app:** <https://agentairbag.rakibhq.xyz>
+
+---
 
 ## Overview
 

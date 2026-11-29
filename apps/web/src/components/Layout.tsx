@@ -107,7 +107,7 @@ export function Layout({ route, children }: { route: string; children: ReactNode
           </nav>
         </div>
         <div className="container footer-bottom">
-          <span>Built on NEAR · MIT licensed</span>
+          <span>© 2026 Md. Rakib • made with love and passion.</span>
           <a href="#main" className="to-top">
             Back to top <ArrowUpIcon size={14} />
           </a>
